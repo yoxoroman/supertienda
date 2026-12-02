@@ -16,6 +16,7 @@ MarkupSafe==3.0.3
 packaging==26.2
 pipenv==2026.6.1
 platformdirs==4.10.0
+psycopg2-binary==2.9.13
 python-discovery==1.4.0
 requests==2.33.1
 setuptools==82.0.1
