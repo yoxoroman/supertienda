@@ -6,7 +6,7 @@ import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get("SECRET_KEY", default="asdfjkasdfasdfasdf")
-DEBUG = os.environ.get("DEBUG", "0") == "0"
+DEBUG = os.environ.get("DEBUG", "False").lower() in ("true", "1", "yes")
 ALLOWED_HOSTS = []
 RENDER_EXTERNAL_HOSTNAME= os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 
@@ -82,8 +82,9 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 if not DEBUG:
-    STATIC_ROOT = BASE_DIR / "staticfiles"
     STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
