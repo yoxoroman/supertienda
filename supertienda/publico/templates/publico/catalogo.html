@@ -1,18 +1,18 @@
 {% extends "publico/base.html" %}
-{% block titulo %}{{ tema.titulo_inicio }}{% endblock %}
+{% block titulo %}{{ tema.titulo_catalogo }}{% endblock %}
 {% block contenido %}
-  <section class="hero">
-    <h2>{{ tema.titulo_inicio }}</h2>
-    <p>{{ tema.descripcion_inicio|linebreaksbr }}</p>
-    <div class="acciones">
-      <a class="btn" href="{% url 'catalogo' %}">Ver catálogo</a>
-      <a class="btn btn-secundario" href="{% url 'comentarios' %}">Leer comentarios</a>
-      <a class="btn btn-secundario" href="{% url 'comentario_nuevo' %}">Enviar un comentario</a>
-    </div>
-  </section>
-  <section class="datos">
-    {% if tema.direccion_tienda %}<div class="dato"><strong>📍 Dirección</strong>{{ tema.direccion_tienda }}</div>{% endif %}
-    {% if tema.horario %}<div class="dato"><strong>🕒 Horario</strong>{{ tema.horario }}</div>{% endif %}
-    {% if tema.telefono_tienda %}<div class="dato"><strong>📞 Teléfono</strong>{{ tema.telefono_tienda }}</div>{% endif %}
-  </section>
+  <h2>{{ tema.titulo_catalogo }}</h2>
+  <div class="grid">
+    {% for p in pagina %}
+      <article class="card producto">
+        {% if p.imagen %}<img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" loading="lazy">{% else %}<div class="sinfoto" aria-hidden="true">🛍️</div>{% endif %}
+        <div class="producto-cuerpo">
+          <h3>{{ p.nombre }}</h3>
+          <div class="etiquetas"><span class="etiqueta">{{ p.marca }}</span><span class="etiqueta">{{ p.presentacion }}</span></div>
+          <div class="precio">Q {{ p.precio_venta|floatformat:2 }}</div>
+        </div>
+      </article>
+    {% empty %}<p class="vacio">Aún no hay productos disponibles.</p>{% endfor %}
+  </div>
+  {% include "publico/_paginas.html" %}
 {% endblock %}
