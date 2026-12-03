@@ -1,0 +1,6 @@
+/* Retoques visuales al sitio administrativo (los colores vienen de la configuración del sitio) */
+.button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 999px; }
+.module h2, .module caption, .inline-group h2 { letter-spacing: .3px; }
+#header { box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.btn-sitio:hover { filter: brightness(.95); }
+#result_list td a.button { display: inline-block; padding: 4px 12px; }
