@@ -97,10 +97,28 @@ main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
 .card { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
 
 /* ---------- Catálogo ---------- */
+.producto img {
+  width: 100%;          /* Ocupa todo el ancho de la tarjeta */
+  height: 220px;        /* Alto fijo (ajústalo según tu diseño) */
+  object-fit: cover;    /* Recorta los bordes sin estirar ni aplastar la imagen */
+  object-position: center;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Estilos para centrar el emoji cuando no hay foto */
+.sinfoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f4f6;
+  font-size: 3rem;
+}
+
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; }
 .producto { overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
 .producto:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0, 0, 0, .14); }
-.producto img, .sinfoto { width: 100%; height: 170px; object-fit: cover; background: #e8ece9; display: block; }
+#.producto img, .sinfoto { width: 100%; height: 200px; object-fit: cover; background: #e8ece9; display: block; }
 .sinfoto { display: flex; align-items: center; justify-content: center; color: #8a958e; font-size: 2.5rem; }
 .producto-cuerpo { padding: 1rem; display: flex; flex-direction: column; gap: .25rem; flex: 1; }
 .producto h3 { margin: 0; font-size: 1.1rem; }
