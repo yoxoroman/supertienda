@@ -2,10 +2,12 @@
 {% block titulo %}{{ tema.titulo_formulario }}{% endblock %}
 {% block contenido %}
   <h2>{{ tema.titulo_formulario }}</h2>
-  <form method="post" class="card">
+  <form method="post" class="card formulario">
     {% csrf_token %}
     {{ form.as_p }}
-    <button class="btn" type="submit">Enviar comentario</button>
-    <a class="btn" style="background:#777" href="{% url 'comentarios' %}">Cancelar</a>
+    <div class="acciones">
+      <button class="btn" type="submit">Enviar comentario</button>
+      <a class="btn btn-gris" href="{% url 'comentarios' %}">Cancelar</a>
+    </div>
   </form>
 {% endblock %}
