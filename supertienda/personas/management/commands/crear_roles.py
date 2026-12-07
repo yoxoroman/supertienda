@@ -1,4 +1,4 @@
-from django.contrib.auth.models import Group, Permission
+""""from django.contrib.auth.models import Group, Permission
 from django.core.management.base import BaseCommand
 
 APPS = ["personas", "inventario", "procedimientos", "publico"]
@@ -28,4 +28,4 @@ class Command(BaseCommand):
             for accion in acciones
         ]
         vendedores.permissions.set(permisos)
-        self.stdout.write(self.style.SUCCESS("Grupos 'Supervisores' y 'Vendedores' listos."))
+        self.stdout.write(self.style.SUCCESS("Grupos 'Supervisores' y 'Vendedores' listos."))"""
